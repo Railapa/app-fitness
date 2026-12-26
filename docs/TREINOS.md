@@ -21,7 +21,7 @@ Permitir organizar treinos, consultar exercícios, executar sessões, registrar 
 - Permitir criar exercícios personalizados.
 - Exercícios criados pelo usuário serão privados inicialmente.
 - Permitir substituir um exercício por outro.
-- Considerar imagens ou vídeos demonstrativos quando viável.
+- Sem imagens ou vídeos demonstrativos no catálogo. O usuário poderá adicionar uma imagem ao seu exercício personalizado.
 - Exercícios utilizados em treinos livres também deverão compor o histórico geral daquele exercício, assim como exercícios de treinos planejados.
 - Compartilhamento será de treinos completos, não de exercícios soltos. Exceção: um treino composto por apenas um exercício poderá ser compartilhado.
 
@@ -87,3 +87,27 @@ Outros comportamentos:
 O histórico, calendário e estatísticas dos treinos ficarão na área principal **Evolução → Treinos**, e não como uma página separada dentro do módulo Treinos.
 
 Ver `EVOLUCAO.md` para os detalhes de calendário, filtros e indicadores.
+
+## 9. Primeira versão (decisões de 26/12/2026)
+
+As seções anteriores descrevem o módulo completo. Esta define o recorte inicial.
+
+### 9.1 Montagem do treino
+- Haverá apenas treinos (ex.: "Treino A"), sem fichas que os agrupem e sem objetivo (ganho de massa, condicionamento etc.).
+- Buscar exercícios por nome e filtrar por categorias de músculo (abdômen, peito, costas etc.).
+- Selecionar vários exercícios e adicioná-los de uma só vez.
+- Favoritar exercícios.
+- Cada série tem um tipo (aquecimento, preparatória ou válida) e uma faixa de repetições (mínimo e máximo). O mínimo não pode ser maior que o máximo.
+- Descanso configurado por exercício.
+- Observação opcional no treino e no exercício.
+- RIR não é definido no planejamento, apenas registrado na execução (opcional).
+
+### 9.2 Exercícios
+- Lista pequena de exercícios-modelo, criada no próprio projeto, para usar como referência ou copiar e adaptar.
+- O usuário pode criar exercícios personalizados, configurados da mesma forma que os demais. Campos: nome, músculo principal, equipamento e observação opcional.
+
+### 9.3 Fica para depois
+- Drop set, bi-set e rest-pause.
+- Treinos preparados pelo sistema.
+- Imagem no exercício personalizado.
+- Importar, compartilhar e escanear treinos.

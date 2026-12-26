@@ -83,3 +83,22 @@ Evitar criar tabelas ou campos sem necessidade funcional clara.
 - Conteúdo publicado pelo usuário deverá deixar de estar disponível na biblioteca pública.
 - Cópias independentes já importadas por outros usuários permanecem.
 - Histórico alimentar deve manter snapshots nutricionais para que mudanças em receitas/alimentos não alterem registros antigos.
+
+## 7. Modelo para a montagem de treinos (26/12/2026)
+
+Primeira versão do recorte descrito em `TREINOS.md`, seção 9. Sessões executadas ainda serão modeladas, em tabelas separadas do planejamento.
+
+```text
+User:             id, name
+Exercise:         id, userId (pode ser nulo), name, muscle, equipment, observation
+Workout:          id, userId, name, observation
+WorkoutExercise:  id, workoutId, exerciseId, position, restSeconds, observation
+ExerciseSet:      id, workoutExerciseId, position, type, minReps, maxReps
+FavoriteExercise: userId, exerciseId
+```
+
+- `Exercise.userId` nulo indica um exercício-modelo: todos podem ver, ninguém altera pelo aplicativo.
+- `WorkoutExercise` e `ExerciseSet` não têm `userId`: o dono é o do treino, e a API deve conferi-lo por esse caminho.
+- A chave de `FavoriteExercise` é o par `userId` + `exerciseId`.
+- `position` define a ordem dos exercícios no treino e das séries no exercício.
+- `type` é aquecimento, preparatória ou válida. `minReps` não pode ser maior que `maxReps`.

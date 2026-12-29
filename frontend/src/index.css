@@ -1,1 +1,64 @@
 @import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+/* Cores e fontes do app. Cada --color-x vira classes como bg-x, text-x e border-x. */
+@theme {
+  --color-fundo: #14171c;
+  --color-bloco: #1f252e;
+  --color-linha: #333c49;
+  --color-texto: #eef1f4;
+  --color-suave: #9ca7b5;
+  --color-destaque: #f2c230;
+  --color-erro: #f0645c;
+
+  --font-sans: "Barlow", sans-serif;
+  --font-titulo: "Barlow Condensed", sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-fundo font-sans text-texto antialiased;
+  }
+}
+
+/* Aparência compartilhada pelos campos do formulário */
+@utility campo {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-linha);
+  background-color: var(--color-bloco);
+  padding-inline: 0.75rem;
+
+  &::placeholder {
+    color: var(--color-suave);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-destaque);
+    outline-offset: 1px;
+  }
+}
+
+/* Base dos botões: altura confortável para o toque e foco visível no teclado */
+@utility botao {
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  padding-inline: 1rem;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-texto);
+    outline-offset: 2px;
+  }
+}
+
+@utility botao-principal {
+  @apply botao bg-destaque text-fundo;
+}

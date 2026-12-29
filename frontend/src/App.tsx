@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 
-type Health = {
-  status: string
+type Exercise = {
+  id: number,
+  name: string,
+  muscle: string,
+  equipment: string,
+  observation: string | null
 }
 
 function App() {
 
-  const [health, setHealth] = useState<Health | null>(null)
+  const [exercises, setExercises] = useState<Exercise[]>([])
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function callAPI() {
       try {
-        const res = await axios.get<Health>("http://localhost:3000/health")
-        setHealth(res.data)
+        const res = await axios.get<Exercise[]>("http://localhost:3000/exercises")
+        setExercises(res.data)
       } catch (err) {
         console.error(err)
-        setError("Não foi possivel fazer a requisição")
+        setError("Não foi possível fazer a requisição")
       } finally {
         setLoading(false)
       }
@@ -27,20 +31,28 @@ function App() {
     callAPI()
   }, [])
 
-  function conditionalAPI(){
-    if(loading){
+  function renderExercises() {
+    if (loading) {
       return <p>Carregando...</p>
-    } else if(error){
+    } else if (error) {
       return <p>{error}</p>
+    } else if (exercises.length === 0) {
+      return <h2>Não há exercicios registrados</h2>
     } else {
-      return <p>{health?.status}</p>
+      return exercises.map((item) => (
+        <div key={item.id}>
+          <h2>Nome do exercicio: {item.name}</h2>
+          <p>Musculatura trabalhada: {item.muscle}</p>
+          <p>Equipamento: {item.equipment}</p>
+          {item.observation && <p>Observação: {item.observation}</p>}
+        </div>
+      ))
     }
   }
 
   return (
     <>
-      <h1 className="text-3xl">Status da API: </h1>
-      {conditionalAPI()}
+      {renderExercises()}
     </>
   )
 }

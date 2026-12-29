@@ -30,6 +30,20 @@
 - Implementar perfil e exclusão/exportação conforme prioridade definida.
 - Testar autorização e isolamento dos dados.
 
+## Ordem atual (decisão de 29/12/2026)
+
+A autenticação (Etapa 2) foi adiada: o desenvolvimento segue para o módulo Treinos usando um usuário fixo. O app não deve ser publicado antes de ter login.
+
+Passos do catálogo de exercícios:
+1. ~~Listar e cadastrar exercícios.~~ (feito)
+2. Músculo principal como lista fixa.
+3. Separar o frontend em componentes.
+4. Criar o usuário e ligar os exercícios personalizados a ele.
+5. Editar e apagar exercícios personalizados, protegendo os modelos.
+6. Cadastrar os exercícios-modelo (seed).
+7. Busca por nome e filtro por músculo.
+8. Favoritos.
+
 ## Etapa 3 — Módulo Treinos
 
 Ordem sugerida:

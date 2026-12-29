@@ -21,7 +21,7 @@ Permitir organizar treinos, consultar exercícios, executar sessões, registrar 
 - Permitir criar exercícios personalizados.
 - Exercícios criados pelo usuário serão privados inicialmente.
 - Permitir substituir um exercício por outro.
-- Sem imagens ou vídeos demonstrativos no catálogo. O usuário poderá adicionar uma imagem ao seu exercício personalizado.
+- Imagens ou vídeos demonstrativos ficam para a V2 (ver seção 9).
 - Exercícios utilizados em treinos livres também deverão compor o histórico geral daquele exercício, assim como exercícios de treinos planejados.
 - Compartilhamento será de treinos completos, não de exercícios soltos. Exceção: um treino composto por apenas um exercício poderá ser compartilhado.
 
@@ -104,10 +104,14 @@ As seções anteriores descrevem o módulo completo. Esta define o recorte inici
 
 ### 9.2 Exercícios
 - Lista pequena de exercícios-modelo, criada no próprio projeto, para usar como referência ou copiar e adaptar.
+- Na V1 os exercícios são exibidos só com texto: nome, músculo e equipamento.
+- Se sobrar tempo no fim da V1: miniatura do corpo com o músculo principal destacado, gerada a partir do campo músculo, com desenho próprio ou de licença livre.
+- O músculo principal é escolhido em uma lista fixa: Abdômen, Peito, Costas, Bíceps, Tríceps, Ombros, Antebraço, Quadríceps, Posteriores, Glúteos, Adutores e Panturrilha.
 - O usuário pode criar exercícios personalizados, configurados da mesma forma que os demais. Campos: nome, músculo principal, equipamento e observação opcional.
 
 ### 9.3 Fica para depois
 - Drop set, bi-set e rest-pause.
 - Treinos preparados pelo sistema.
-- Imagem no exercício personalizado.
+- V2: imagem ou vídeo da execução dos exercícios (um caminho barato para vídeo é guardar um link do YouTube).
+- V2: imagem enviada pelo usuário no exercício personalizado.
 - Importar, compartilhar e escanear treinos.

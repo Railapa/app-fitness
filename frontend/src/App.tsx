@@ -1,21 +1,14 @@
-import { useEffect, useState, type SubmitEvent } from "react"
+import { useEffect, useState } from "react"
 import axios from "axios"
 import { ExerciseList } from "./components/ExerciseList"
 import type { Exercise } from "./types"
-
-const muscles = ["Abdômen", "Peito", "Costas", "Bíceps", "Tríceps", "Ombros", "Antebraço", "Quadríceps", "Posteriores", "Glúteos", "Adutores", "Panturrilha"]
+import { ExerciseForm } from "./components/ExerciseForm"
 
 function App() {
 
   const [exercises, setExercises] = useState<Exercise[]>([])
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
-  const [name, setName] = useState("")
-  const [muscle, setMuscle] = useState("")
-  const [equipment, setEquipment] = useState("")
-  const [observation, setObservation] = useState("")
-  const [formError, setFormError] = useState("")
-  const [openForm, setOpenForm] = useState(false)
 
   useEffect(() => {
     async function callAPI() {
@@ -33,23 +26,8 @@ function App() {
     callAPI()
   }, [])
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setFormError("")
-
-    try {
-      const res = await axios.post<Exercise>("http://localhost:3000/exercises", { name, muscle, equipment, observation })
-      setExercises([...exercises, res.data])
-
-      setName("")
-      setMuscle("")
-      setEquipment("")
-      setObservation("")
-      setOpenForm(false)
-    } catch (err) {
-      console.error(err)
-      setFormError("Não foi possível cadastrar o exercício")
-    }
+  function onCreated(exercise: Exercise){
+    setExercises([...exercises, exercise])
   }
 
   return (
@@ -59,49 +37,7 @@ function App() {
         <ExerciseList loading={loading} error={error} exercises={exercises}/>
       </section>
 
-      {!openForm && <button onClick={() => setOpenForm(true)} className="botao-principal mt-4 w-full">Novo exercício</button>}
-      {openForm && (
-        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4 border-t border-linha pt-6">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="name">Nome do exercício</label>
-            <input className="campo" required placeholder="Ex: Supino reto" type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="muscle">Principal músculo trabalhado</label>
-            <select className="campo" required id="muscle" onChange={(e) => setMuscle(e.target.value)} value={muscle}>
-              <option disabled value="">Selecionar</option>
-              {muscles.map((item) => (
-                <option key={item} value={item}>{item}</option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="equipment">Equipamento</label>
-            <select className="campo" required id="equipment" onChange={(e) => setEquipment(e.target.value)} value={equipment}>
-              <option disabled value="">Selecionar</option>
-              <option value="Barra">Barra</option>
-              <option value="Halteres">Halteres</option>
-              <option value="Máquina">Máquina</option>
-              <option value="Polia">Polia</option>
-              <option value="Peso corporal">Peso corporal</option>
-              <option value="Elástico">Elástico</option>
-              <option value="Outro">Outro</option>
-            </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="observation">Observação</label>
-            <input className="campo" placeholder="Opcional" type="text" id="observation" value={observation} onChange={(e) => setObservation(e.target.value)} />
-          </div>
-
-          {formError && <p role="alert" className="text-erro">{formError}</p>}
-
-          <div className="flex gap-3">
-            <button type="button" onClick={() => setOpenForm(false)} className="botao border border-linha">Cancelar</button>
-            <button type="submit" className="botao-principal flex-1">Cadastrar exercício</button>
-          </div>
-
-        </form>
-      )}
+        <ExerciseForm onCreated={onCreated} />
     </main>
   )
 }

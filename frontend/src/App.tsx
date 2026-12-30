@@ -9,6 +9,8 @@ type Exercise = {
   observation: string | null
 }
 
+const muscles = ["Abdômen", "Peito", "Costas", "Bíceps", "Tríceps", "Ombros", "Antebraço", "Quadríceps", "Posteriores", "Glúteos", "Adutores", "Panturrilha"]
+
 function App() {
 
   const [exercises, setExercises] = useState<Exercise[]>([])
@@ -85,7 +87,7 @@ function App() {
         {renderExercises()}
       </section>
 
-      {openForm === false && <button onClick={() => setOpenForm(true)} className="botao-principal mt-4 w-full">Novo exercício</button>}
+      {!openForm && <button onClick={() => setOpenForm(true)} className="botao-principal mt-4 w-full">Novo exercício</button>}
       {openForm && (
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4 border-t border-linha pt-6">
           <div className="flex flex-col gap-1">
@@ -94,7 +96,12 @@ function App() {
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="muscle">Principal músculo trabalhado</label>
-            <input className="campo" required placeholder="Ex: Peito" type="text" id="muscle" value={muscle} onChange={(e) => setMuscle(e.target.value)} />
+            <select className="campo" required id="muscle" onChange={(e) => setMuscle(e.target.value)} value={muscle}>
+              <option disabled value="">Selecionar</option>
+              {muscles.map((item) => (
+                <option key={item} value={item}>{item}</option>
+              ))}
+            </select>
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="equipment">Equipamento</label>

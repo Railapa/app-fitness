@@ -5,6 +5,8 @@ import {prisma} from "./prisma.js"
 const app = express()
 const PORT = 3000
 
+const muscles = ["Abdômen", "Peito", "Costas", "Bíceps", "Tríceps", "Ombros", "Antebraço", "Quadríceps", "Posteriores", "Glúteos", "Adutores", "Panturrilha"]
+
 app.use(cors({origin: "http://localhost:5173"}))
 app.use(express.json())
 
@@ -21,17 +23,17 @@ app.post("/exercises", async (req, res) => {
     const { name, muscle, equipment, observation } = req.body
 
     if (typeof name !== "string" || name.trim() === ""){
-        res.status(400).json({error: "O nome do exercicio é obrigatório"})
-        return 
+        return res.status(400).json({error: "O nome do exercicio é obrigatório"}) 
     } else if(typeof muscle !== "string" || muscle.trim() === ""){
-        res.status(400).json({error: "O musculo é obrigatório"}) 
-        return 
+        return res.status(400).json({error: "O musculo é obrigatório"})  
     } else if (typeof equipment !== "string" || equipment.trim() === ""){
-        res.status(400).json({error: "O equipamento é obrigatório"})
-        return 
+        return res.status(400).json({error: "O equipamento é obrigatório"}) 
     } else if(observation !== undefined && typeof observation !== "string"){
-        res.status(400).json({error: "A observação pode conter apenas textos"})
-        return 
+        return res.status(400).json({error: "A observação pode conter apenas textos"}) 
+    }
+
+    if(!muscles.includes(muscle)){
+        return res.status(400).json({error: "Não existe esse musculo na lista"})
     }
 
     const exercise = await prisma.exercise.create({

@@ -36,8 +36,8 @@ A autenticação (Etapa 2) foi adiada: o desenvolvimento segue para o módulo Tr
 
 Passos do catálogo de exercícios:
 1. ~~Listar e cadastrar exercícios.~~ (feito)
-2. Músculo principal como lista fixa.
-3. Separar o frontend em componentes.
+2. ~~Músculo principal como lista fixa.~~ (feito)
+3. ~~Separar o frontend em componentes.~~ (feito)
 4. Criar o usuário e ligar os exercícios personalizados a ele.
 5. Editar e apagar exercícios personalizados, protegendo os modelos.
 6. Cadastrar os exercícios-modelo (seed).

@@ -4,8 +4,9 @@ import {prisma} from "./prisma.js"
 
 const app = express()
 const PORT = 3000
-
 const muscles = ["Abdômen", "Peito", "Costas", "Bíceps", "Tríceps", "Ombros", "Antebraço", "Quadríceps", "Posteriores", "Glúteos", "Adutores", "Panturrilha"]
+
+const userId = 1
 
 app.use(cors({origin: "http://localhost:5173"}))
 app.use(express.json())
@@ -21,7 +22,7 @@ app.get("/exercises", async (req, res) => {
 
 app.post("/exercises", async (req, res) => {
     const { name, muscle, equipment, observation } = req.body
-
+    
     if (typeof name !== "string" || name.trim() === ""){
         return res.status(400).json({error: "O nome do exercicio é obrigatório"}) 
     } else if(typeof muscle !== "string" || muscle.trim() === ""){
@@ -37,7 +38,7 @@ app.post("/exercises", async (req, res) => {
     }
 
     const exercise = await prisma.exercise.create({
-        data: {name, muscle, equipment, observation}
+        data: {name, muscle, equipment, observation, userId: userId}
     })
 
     res.status(201).json(exercise)

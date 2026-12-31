@@ -38,7 +38,7 @@ Passos do catálogo de exercícios:
 1. ~~Listar e cadastrar exercícios.~~ (feito)
 2. ~~Músculo principal como lista fixa.~~ (feito)
 3. ~~Separar o frontend em componentes.~~ (feito)
-4. Criar o usuário e ligar os exercícios personalizados a ele.
+4. ~~Criar o usuário e ligar os exercícios personalizados a ele.~~ (feito)
 5. Editar e apagar exercícios personalizados, protegendo os modelos.
 6. Cadastrar os exercícios-modelo (seed).
 7. Busca por nome e filtro por músculo.
